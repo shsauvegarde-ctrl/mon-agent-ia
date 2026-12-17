@@ -10,15 +10,15 @@ jobs:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
 
-      - name: Installer Python et le SDK Google GenAI
+      - name: Installer Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Installer les dépendances
+      - name: Installer la bibliothèque Google
         run: pip install google-genai
 
-      - name: Exécuter l'agent
+      - name: Lancer agent.py
         env:
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
         run: python agent.py
