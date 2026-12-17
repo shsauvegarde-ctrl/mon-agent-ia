@@ -1,0 +1,24 @@
+name: Lancer mon agent IA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python et le SDK Google GenAI
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer les dépendances
+        run: pip install google-genai
+
+      - name: Exécuter l'agent
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+        run: python agent.py
